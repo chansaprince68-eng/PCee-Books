@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: pcee-books
+    runtime: node
+    plan: starter
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_VERSION
+        value: 24.0.0
+      - key: HOST
+        value: 0.0.0.0
+      - key: PCEE_DATA_DIR
+        value: /var/data/pcee
+    disk:
+      name: pcee-data
+      mountPath: /var/data/pcee
+      sizeGB: 1
